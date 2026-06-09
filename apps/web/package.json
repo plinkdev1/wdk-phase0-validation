@@ -1,0 +1,33 @@
+{
+  "name": "web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@noble/curves": "latest",
+    "@noble/hashes": "latest",
+    "@tetherto/wdk": "1.0.0-beta.9",
+    "@tetherto/wdk-wallet-evm": "1.0.0-beta.12",
+    "@tetherto/wdk-wallet-solana": "1.0.0-beta.8",
+    "@wdk-phase0/shared": "workspace:*",
+    "bip39": "^3.1.0",
+    "buffer": "latest",
+    "comlink": "^4.4.1",
+    "process": "latest",
+    "sodium-javascript": "^0.8.0",
+    "stream-browserify": "latest",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.5.0",
+    "vite": "^5.4.0",
+    "vite-plugin-node-polyfills": "^0.26.0"
+  }
+}

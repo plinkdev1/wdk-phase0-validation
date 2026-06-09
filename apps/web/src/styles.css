@@ -1,0 +1,22 @@
+:root {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  line-height: 1.5;
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  max-width: 960px;
+}
+
+h1 {
+  font-size: 1.25rem;
+  margin: 0 0 1rem;
+}
+
+code {
+  background: rgba(127, 127, 127, 0.15);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WDK Phase 0 — MV3 SW Test</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; padding: 14px; width: 340px; margin: 0; color: #222; }
+    h2 { margin: 0 0 10px; font-size: 14px; }
+    .result { background: #f3f3f3; padding: 8px; border-radius: 4px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; word-break: break-all; min-height: 16px; }
+    button { padding: 8px 12px; font-size: 12px; cursor: pointer; }
+    .label { font-size: 11px; color: #666; margin-top: 10px; margin-bottom: 4px; }
+    .step { font-size: 11px; color: #888; margin: 8px 0 4px; padding-left: 4px; border-left: 2px solid #ddd; }
+    .ok { color: #197a3a; }
+    .bad { color: #c0392b; }
+    .warn { color: #b86c00; }
+  </style>
+</head>
+<body>
+  <h2>WDK Phase 0 — MV3 Service Worker Test</h2>
+
+  <div class="step">Step 1: Click the button. Should return signer address.</div>
+  <div class="step">Step 2: Open <code>chrome://extensions</code> ? click "service worker" link ? DevTools ? <strong>Stop</strong> button.</div>
+  <div class="step">Step 3: Click the button again. SW respawns. Address should be IDENTICAL.</div>
+
+  <div class="label">Address from SW:</div>
+  <div class="result" id="address-out">—</div>
+
+  <p><button id="get-address">Get signer address from SW</button></p>
+
+  <div class="label">Call history (each click adds one row):</div>
+  <div class="result" id="diagnostics">no calls yet</div>
+
+  <script src="./popup.ts" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+﻿node_modules/
+.next/
+dist/
+build/
+out/
+.expo/
+*.log
+.DS_Store
