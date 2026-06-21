@@ -6,3 +6,6 @@ out/
 .expo/
 *.log
 .DS_Store
+
+# Local secrets — never commit
+.env
