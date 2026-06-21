@@ -2,7 +2,7 @@
   "name": "wdk-phase0-validation",
   "version": "0.0.0",
   "private": true,
-  "description": "Phase 0 validation harness — verifies @tetherto/wdk in Web Worker + MV3 service worker contexts with required polyfills, plus EIP-3009 Plasma signing",
+  "description": "Phase 0 validation harness ï¿½ verifies @tetherto/wdk in Web Worker + MV3 service worker contexts with required polyfills, plus EIP-3009 Plasma signing",
   "engines": {
     "node": ">=20.0.0",
     "pnpm": ">=9.0.0"
@@ -13,5 +13,22 @@
     "dev:extension": "pnpm --filter extension dev",
     "build:extension": "pnpm --filter extension build",
     "typecheck": "pnpm -r typecheck"
+  },
+  "pnpm": {
+    "overrides": {
+      "axios": ">=1.16.0",
+      "launch-editor": ">=5.4.9",
+      "ws": ">=8.21.0",
+      "rollup": ">=4.62.2",
+      "vite": ">=6.4.3 <7",
+      "vitest": "^3.2.6",
+      "@vitest/runner": "^3.2.6",
+      "@vitest/snapshot": "^3.2.6",
+      "@vitest/spy": "^3.2.6",
+      "@vitest/utils": "^3.2.6",
+      "@vitest/expect": "^3.2.6",
+      "@vitest/mocker": "^3.2.6",
+      "esbuild": ">=0.25.0"
+    }
   }
 }
