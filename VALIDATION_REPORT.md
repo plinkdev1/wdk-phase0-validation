@@ -290,3 +290,20 @@ Every load-bearing architectural claim in `04_M1_ARCHITECTURE_PROPOSAL_NEXTJS.md
 | §7 | Vault security model (PBKDF2 + AES-GCM authenticated encryption, both negative paths reject loud) | Test 04 (incl. linearity 1.99×) |
 
 Browser extension PRD claims additionally backed by Test 09 (MV3 SW lifecycle + chrome.storage state persistence + F-MV3-01/02 mitigation recipe).
+
+---
+
+## Addendum â€” Phase 1 capability checks (added post-Phase-0)
+
+As Phase 1 features landed in the sibling product repos, the harness was
+extended to validate them in the same browser/worker contexts:
+
+- **Test 06 â€” x402 payments (EIP-3009 "exact" scheme).** x402's canonical EVM
+  scheme is a signed `transferWithAuthorization`, so a WDK wallet can pay an HTTP
+  402 challenge and a facilitator can verify it. Test 06 runs the full round-trip
+  in-browser: the Worker signs the EIP-3009 authorization, the payment is packed
+  into the base64 `X-PAYMENT` header and decoded back, a facilitator recovers the
+  payer (viem) and checks recipient/amount/validity, and a tampered-amount
+  negative control confirms the signature is bound to the value. No on-chain
+  settlement (a Phase 1 facilitator/relayer concern). Backs the x402 integration
+  shipped in `wdk-protocol-eip3009`, the wallet engine, and `wdk-checkout`.

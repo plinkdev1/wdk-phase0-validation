@@ -3,9 +3,10 @@ import { runTest02 } from './tests/02-wdk-web-worker';
 import { runTest03 } from './tests/03-comlink-bridge';
 import { runTest04 } from './tests/04-webcrypto-vault';
 import { runTest05 } from './tests/05-eip3009-signing';
+import { runTest06 } from './tests/06-x402-payments';
 import { renderResult } from './lib/runner';
 
-console.log('[phase0] harness boot — main thread ready');
+console.log('[phase0] harness boot ï¿½ main thread ready');
 
 const app = document.getElementById('app');
 if (!app) {
@@ -20,12 +21,13 @@ async function runAll() {
   for (const [label, fn] of [
     ['Test 01 (WDK main-thread canary)', runTest01],
     ['Test 02 (WDK in Web Worker, EVM + Solana)', runTest02],
-    ['Test 03 (Comlink Bridge — sequential, concurrent, BigInt, error propagation)', runTest03],
-    ['Test 04 (WebCrypto Vault — round-trip + wrong-pw + tampered-ciphertext + linearity)', runTest04],
-    ['Test 05 (EIP-3009 Signing — ethers sign in worker ? viem recover on main)', runTest05],
+    ['Test 03 (Comlink Bridge ï¿½ sequential, concurrent, BigInt, error propagation)', runTest03],
+    ['Test 04 (WebCrypto Vault ï¿½ round-trip + wrong-pw + tampered-ciphertext + linearity)', runTest04],
+    ['Test 05 (EIP-3009 Signing ï¿½ ethers sign in worker ? viem recover on main)', runTest05],
+    ['Test 06 (x402 Payments ï¿½ sign EIP-3009 authorization, encode X-PAYMENT, verify)', runTest06],
   ] as const) {
     const s = document.createElement('p');
-    s.textContent = `Running ${label}…`;
+    s.textContent = `Running ${label}ï¿½`;
     results.appendChild(s);
     const r = await fn();
     s.remove();
