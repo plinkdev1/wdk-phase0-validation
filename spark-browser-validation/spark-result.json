@@ -1,0 +1,38 @@
+{
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/149.0.7827.55 Safari/537.36",
+  "hasBuffer": true,
+  "address": "spark1pgss85kzu8r3kerhnvxwzzasls3wz3tycfdc4f6d4wgp5trmsel3x8jgad52lz",
+  "balanceSats": "0n",
+  "steps": [
+    {
+      "step": "import @tetherto/wdk-wallet-spark (top-level)",
+      "ok": true,
+      "ms": 0,
+      "detail": "function"
+    },
+    {
+      "step": "new WalletManagerSpark(mnemonic, {MAINNET})",
+      "ok": true,
+      "ms": 47.4,
+      "detail": "<mp>"
+    },
+    {
+      "step": "getAccount(0) → SparkWallet.getOrCreateWallet (gRPC-web)",
+      "ok": true,
+      "ms": 1679,
+      "detail": "<wl>"
+    },
+    {
+      "step": "getAddress() → wallet.getSparkAddress()",
+      "ok": true,
+      "ms": 0,
+      "detail": "spark1pgss85kzu8r3kerhnvxwzzasls3wz3tycfdc4f6d4wgp5trmsel3x8jgad52lz"
+    },
+    {
+      "step": "getBalance()",
+      "ok": true,
+      "ms": 1165.1,
+      "detail": "0n"
+    }
+  ]
+}

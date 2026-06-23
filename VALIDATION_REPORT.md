@@ -307,3 +307,43 @@ extended to validate them in the same browser/worker contexts:
   negative control confirms the signature is bound to the value. No on-chain
   settlement (a Phase 1 facilitator/relayer concern). Backs the x402 integration
   shipped in `wdk-protocol-eip3009`, the wallet engine, and `wdk-checkout`.
+
+- **Test 10 — Spark / Lightning (Bare-first WDK module) in the browser.**
+  `@tetherto/wdk-wallet-spark` is a **Bare-first** wallet module (it depends on
+  `@buildonspark/bare` + `bare-node-runtime`); the official WDK docs scope it to
+  Bare / Node / React-Native. This check asks whether it nonetheless runs in a browser
+  Web Worker on the unchanged Phase-0 polyfill recipe — the sharpest test of the
+  browser-port thesis behind the whole ecosystem. **Result: ✅ PASS, zero patching.**
+
+  | Gate | Result | Evidence |
+  |---|---|---|
+  | Browser bundle (Vite) | ✅ | clean build; worker chunk **6.37 MB** |
+  | Worker import | ✅ | `WalletManagerSpark` resolves to `function` inside the Worker |
+  | Construct manager | ✅ 47 ms | `new WalletManagerSpark(seed, {network:'MAINNET'})` |
+  | Wallet init (network) | ✅ 1.7 s | `getAccount(0)` → `SparkWallet.getOrCreateWallet` reached Spark mainnet operators over **gRPC-web** — no CORS/transport blocker |
+  | Address derivation | ✅ | `spark1pgss85kzu8r3kerhnvxwzzasls3wz3tycfdc4f6d4wgp5trmsel3x8jgad52lz` (deterministic) |
+  | Balance read | ✅ 1.2 s | `getBalance()` via SparkScan REST → `0n` (correct for unfunded) |
+
+  Zero console/page errors. Seed = BIP-39 canonical test vector (never funded), MAINNET.
+  Runnable harness, screenshot, and machine-readable result:
+  [`spark-browser-validation/`](./spark-browser-validation/).
+
+  **Why it works (resolution analysis):** the wrapper's `default` export is generic (only
+  the `bare`/`pear` conditions pull `bare-node-runtime`), and its internal `#libs/spark-sdk`
+  import has no `browser` condition, so a browser bundler falls through to the package root
+  `@buildonspark/spark-sdk` — which ships a real **browser build** (`nice-grpc-web` + `buffer`
+  + `abortcontroller-polyfill`). Browser viability therefore arrives via the SDK's own browser
+  target, confirming the WDK browser-port story extends to Bare-first modules, not just the
+  EVM/Solana core.
+
+  **Findings banked (6):**
+  - **F-SPARK-01** — Browser-viable with zero patching; the Phase-0 polyfill recipe is sufficient (no alias/shim/condition override). Doc-gold: extends the browser story to a Bare-first module.
+  - **F-SPARK-02** — No offline address derivation: `getAddress()` requires a live `SparkWallet` from `getOrCreateWallet` (network + gRPC-web). Product must cache the address in the vault after first init.
+  - **F-SPARK-03** — 6.37 MB worker chunk for Spark alone → hard lazy-load-per-chain requirement (already an ADR); Spark must never sit in the default worklet bundle.
+  - **F-SPARK-04** — Two balance paths: gRPC vs SparkScan REST (`api.sparkscan.io`). REST is browser-trivial and CORS-friendly; recommended for browser reads.
+  - **F-SPARK-05** — Production CSP `connect-src` must allow the Spark operator gRPC-web origin(s) + `api.sparkscan.io` (parallels the MV3 `wasm-unsafe-eval` finding).
+  - **F-SPARK-06** — Rich capability surface beyond send/receive: BOLT11 Lightning invoices (create/pay), Spark invoices, single-use + static deposit addresses, cooperative on-chain BTC withdraw, token transfers — basis for a Lightning tab in the wallet roadmap.
+
+  **Caveat:** validated on the template (Vite / Web-Worker) path; the extension **MV3** (crxjs)
+  path may need the `@noble/hashes` v1↔v2 shim noted in the extension roadmap — re-validate in
+  MV3 before shipping Spark there.

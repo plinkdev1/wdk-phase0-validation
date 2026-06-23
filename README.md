@@ -13,7 +13,8 @@ correctly, securely, byte-for-byte — in every browser execution context the pr
 I banked the findings, locked the architecture, then built four products on top of it.
 
 [![Tests](https://img.shields.io/badge/validation-7%2F9_passed%20·%201_partial%20·%201_skipped-3fb950.svg)](./VALIDATION_REPORT.md)
-[![Findings](https://img.shields.io/badge/findings_banked-12-FB451E.svg)](./VALIDATION_REPORT.md#5-surprises--unknowns-findings-banked)
+[![Findings](https://img.shields.io/badge/findings_banked-18-FB451E.svg)](./VALIDATION_REPORT.md#5-surprises--unknowns-findings-banked)
+[![Bare-first in browser](https://img.shields.io/badge/Bare--first_WDK-runs_in--browser_✅-FB451E.svg)](#phase-1-capability-checks--bare-first-in-the-browser)
 [![Contexts](https://img.shields.io/badge/contexts-main_·_worker_·_MV3_SW-1f6feb.svg)](#what-it-validated)
 
 </div>
@@ -57,7 +58,7 @@ Full evidence, versions, bundle-size analysis and recipes: **[`VALIDATION_REPORT
 
 ## What came out of it
 
-- **12 findings banked**, 6 of them "doc-gold" — proactive disclosure candidates for Tether's WDK team
+- **18 findings banked** (12 from Phase 0 + 6 `F-SPARK-*` from the Bare-first browser check), 6 of them "doc-gold" — proactive disclosure candidates for Tether's WDK team
   (e.g. `bip39` silently swallowing a missing-`Buffer` error and reporting valid mnemonics as invalid;
   WDK's transitive WASM forcing a `'wasm-unsafe-eval'` MV3 CSP; the abstract account-type cast).
 - **A reusable polyfill recipe** per framework (Vite / webpack / MV3 service worker) — later codified in
@@ -66,6 +67,37 @@ Full evidence, versions, bundle-size analysis and recipes: **[`VALIDATION_REPORT
   parity, the WebCrypto vault model, the MV3 bootstrap pattern, lazy-load-per-chain for SW bundle size.
 - **Four products**, each built directly on this evidence base. Every load-bearing claim in the M1
   architecture proposals maps to a passing test here (see [§8 of the report](./VALIDATION_REPORT.md#8-m1-proposal-evidence-base-cross-reference)).
+
+## Phase 1 capability checks — Bare-first in the browser
+
+Phase 0 proved the *core* WDK (EVM/Solana) runs in browser contexts. As the Phase 1 products
+landed, I kept extending the harness to validate higher-order capabilities in the **same**
+main-thread / Web-Worker contexts — and to pressure-test the ecosystem's central thesis:
+
+> **WDK is officially a Bare / Node / React-Native SDK — the browser is _not_ a first-party
+> target.** Our entire ecosystem (extension, Next.js wallet, checkout) is the browser/MV3 port
+> Tether itself doesn't ship. If that thesis holds, even a *Bare-first* wallet module should run
+> in a browser Web Worker through the Phase-0 polyfill recipe — unchanged.
+
+**It does.** Two capability checks back this:
+
+- **x402 / EIP-3009 payments** — full HTTP-402 round-trip signed in a Worker, verified on the main
+  thread, with a tamper-negative control (see the [report addendum](./VALIDATION_REPORT.md#addendum--phase-1-capability-checks-added-post-phase-0)).
+- **Spark / Lightning (`@tetherto/wdk-wallet-spark`)** — a **Bare-first** module
+  (`@buildonspark/bare` + `bare-node-runtime`) that the official docs scope to Bare/Node/RN. It
+  **bundles, boots in an ES-module Web Worker, reaches Spark mainnet operators over gRPC-web,
+  derives a Spark address, and reads balance — zero console errors, zero patching.** The Phase-0
+  Vite polyfill recipe was sufficient on its own.
+
+<div align="center">
+  <img src="./spark-browser-validation/spark-validation.png" alt="Spark wallet module running in a headless-Chromium Web Worker: import, construct, getOrCreateWallet over gRPC-web, Spark address, balance — all gates green" width="640" />
+  <br/><sub>Headless Chromium 149 · <code>@tetherto/wdk-wallet-spark</code> in an ES-module Web Worker · all six gates green</sub>
+</div>
+
+**Why it's a differentiator:** browser viability arrives "for free" via the Spark SDK's own browser
+build — proving the WDK browser-port story extends across the whole family, not just the EVM/Solana
+core. Full method, resolution analysis, the six `F-SPARK-*` findings, and a runnable harness live in
+**[`spark-browser-validation/`](./spark-browser-validation/)**.
 
 ## Run it yourself
 

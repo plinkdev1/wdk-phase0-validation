@@ -1,0 +1,20 @@
+{
+  "name": "spark-browser-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "preview": "vite preview --port 4178 --strictPort"
+  },
+  "dependencies": {
+    "@tetherto/wdk-wallet-spark": "1.0.0-beta.20",
+    "bip39": "^3.1.0",
+    "buffer": "latest",
+    "process": "latest",
+    "sodium-javascript": "^0.8.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0",
+    "vite-plugin-node-polyfills": "^0.26.0"
+  }
+}
