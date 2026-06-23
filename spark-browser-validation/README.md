@@ -61,6 +61,8 @@ The page spawns a Web Worker that constructs the Spark wallet, derives its addre
 
 Validated on the **template (Vite / Web-Worker)** path. The extension **MV3 (crxjs)** path may need the `@noble/hashes` v1↔v2 shim noted in the extension roadmap — re-validate in MV3 before shipping Spark there.
 
+> **Deep-dive + fix plan:** the `@noble/hashes` v1↔v2 conflict between `wdk-wallet-btc` (v1, extensionless `./hmac`) and `wdk-wallet-spark` (v2) is fully root-caused — including the phantom dependency in `wdk-wallet-btc` — with a ranked set of solutions in [`NOBLE-HASHES-V1-V2-CONFLICT.md`](./NOBLE-HASHES-V1-V2-CONFLICT.md). This is the load-bearing blocker for shipping Bitcoin + Spark in one bundle.
+
 ## Where this feeds
 
 This de-risks adding **Spark / Lightning as a first-class chain family** in the shared `@wdk-starter/wdk-web-core` engine (full BOLT11 scope), lazy-loaded, with a Lightning-aware UI. It is also a concrete **Tether Partner Program Track-2** signal: proving a Bare-first module in-browser is exactly the kind of ecosystem contribution that track rewards.
