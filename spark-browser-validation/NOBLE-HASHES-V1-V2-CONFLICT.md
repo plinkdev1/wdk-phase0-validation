@@ -1,12 +1,56 @@
 # `@noble/hashes` v1 ↔ v2 — the WDK **Bitcoin × Spark** dependency conflict
 
-> **Status:** OPEN — root-caused, with a recommended fix not yet applied.
-> **Owner priority:** HIGH. This is the single blocker between "Spark/Lightning is
-> wired in the engine" and "Spark/Lightning ships as a first-class, bundled chain
-> on every surface." Solving it cleanly is also a credible **upstream contribution
-> to the Tether WDK ecosystem** (see §7.4).
+> **Status:** ✅ **RESOLVED (2026-06-23)** — the §7.1 `pnpm.packageExtensions`
+> approach was applied and **verified end-to-end** on both products (see §0).
+> **Owner priority:** HIGH — this was the single blocker between "Spark/Lightning is
+> wired in the engine" and "Spark/Lightning ships as a first-class, bundled chain on
+> every surface." The clean local fix is also the basis for a credible **upstream
+> contribution to the Tether WDK ecosystem** (§7.4), which remains open.
 > **Date raised:** 2026-06-23. **Context:** discovered while wiring Unit 1.3
 > (Spark/Lightning) into `@wdk-starter/wdk-web-core`.
+
+---
+
+## 0. Resolution — applied + verified (2026-06-23)
+
+**Fix (§7.1):** add `pnpm.packageExtensions` to each workspace root so
+`@tetherto/wdk-wallet-btc` declares the dependency it was importing as a phantom:
+
+```jsonc
+"pnpm": {
+  "packageExtensions": {
+    "@tetherto/wdk-wallet-btc": { "dependencies": { "@noble/hashes": "^1.8.0" } }
+  }
+}
+```
+
+pnpm then gives BTC its **own** `@noble/hashes` v1 (extensionless `./hmac` present)
+in its nested `node_modules`, while `@tetherto/wdk-wallet-spark` keeps v2 — the two
+majors coexist. Spark was re-installed as a real engine dependency and
+`protocols/spark.ts` switched back to a **literal** dynamic import (its own lazy
+chunk, F-SPARK-03).
+
+**Verified at every layer, on both products (extension + template):**
+
+| Layer | Result |
+|---|---|
+| pnpm install | BTC resolves `@noble/hashes` **v1** locally; Spark resolves **v2** — no break |
+| tsc + vitest | engine **220/220** green (incl. `worker/entry` → BTC `@noble/hashes/hmac`) |
+| Vite / Rollup / **crxjs MV3** (extension) | `pnpm -F extension build` ✅ — 7316 modules, 30 MB dist, BOLT11 + Spark chunks, no `hmac` error |
+| Next.js / **webpack** (template) | `next build` ✅ — compiled, static pages generated, no `hmac` error |
+
+BTC + Spark now coexist in a **single bundle on both bundlers** — unblocking
+**Lightning / Spark as a first-class, shippable chain family**.
+
+> **MV3 runtime caveat (separate from this conflict):** the bundles build, but an
+> MV3 service worker may still restrict *runtime* `import()` (F-MV3-04). The
+> template (Web-Worker host) is unaffected and is the validated Spark runtime; the
+> MV3 runtime path should be confirmed in-browser before shipping Spark there.
+
+> **Still open — the upstream contribution (§7.4):** the real defect is in the
+> published `@tetherto/wdk-wallet-btc` (a phantom `@noble/hashes` dependency). The
+> `packageExtensions` entry fixes it for *our* consumers; filing it upstream fixes
+> it for everyone.
 
 ---
 
