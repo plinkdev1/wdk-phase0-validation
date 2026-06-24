@@ -50,7 +50,8 @@ BTC + Spark now coexist in a **single bundle on both bundlers** — unblocking
 > **Still open — the upstream contribution (§7.4):** the real defect is in the
 > published `@tetherto/wdk-wallet-btc` (a phantom `@noble/hashes` dependency). The
 > `packageExtensions` entry fixes it for *our* consumers; filing it upstream fixes
-> it for everyone.
+> it for everyone. **Ready-to-file issue + PR:**
+> [`UPSTREAM-wdk-wallet-btc-noble-hashes.md`](./UPSTREAM-wdk-wallet-btc-noble-hashes.md).
 
 ---
 
